@@ -1,0 +1,71 @@
+/* Every rule is gated behind a class on <html> that a feature sets, so a
+   feature that is off leaves itslearning untouched. */
+
+/* Speed */
+html.bi-immersive-block .bi-ir-button { display: none !important; }
+
+/* Course names */
+html.bi-course-names .bi-cn { font-size: 0 !important; letter-spacing: normal; }
+html.bi-course-names .bi-cn::before { content: attr(data-bi-name); font-size: var(--bi-fs, 14px); }
+html.bi-course-names.bi-cn-both .bi-cn::after {
+  content: attr(data-bi-code);
+  font-size: calc(var(--bi-fs, 14px) * 0.72);
+  font-weight: 400;
+  opacity: 0.6;
+  margin-left: 0.5em;
+}
+html.bi-course-names.bi-cn-both .coursecard__title.bi-cn::after { display: block; margin: 2px 0 0; }
+html.bi-course-names .fc-event .bi-cn::after { display: none !important; }
+
+/* Course cards */
+html.bi-cards-compact ul.coursecards-list {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)) !important;
+  gap: 10px !important;
+}
+html.bi-cards-compact li.drag-and-drop-item { height: auto !important; min-height: 0 !important; }
+html.bi-cards-compact .coursecard,
+html.bi-cards-compact .coursecard__main { height: 100% !important; min-height: 0 !important; }
+html.bi-cards-compact .coursecard__main { padding: 4px !important; }
+html.bi-cards-compact .coursecard__header { padding: 6px 4px 6px 10px !important; min-height: 0 !important; align-items: flex-start !important; }
+html.bi-cards-compact .coursecard__title { margin: 0 !important; line-height: 1.25 !important; --bi-fs: 15px !important; }
+html.bi-cards-compact .coursecard__title:not(.bi-cn) { font-size: 15px !important; }
+html.bi-cards-compact .coursecard-lastupdated { padding: 3px 0 0 !important; height: auto !important; }
+html.bi-cards-compact .coursecard__teachers:empty { display: none !important; }
+html.bi-cards-compact .coursecard__button-container { flex-direction: row !important; align-items: center !important; }
+html.bi-cards-compact .coursecard__button-container .prom-icon-button,
+html.bi-cards-compact .coursecard__button-container .prom-button-dropdown { width: 32px !important; height: 32px !important; min-height: 0 !important; }
+html.bi-cards-list ul.coursecards-list { grid-template-columns: 1fr !important; gap: 6px !important; }
+html.bi-cards-list .coursecard__header { align-items: center !important; }
+html.bi-cards-list .coursecard__header-left { flex-direction: row !important; align-items: baseline !important; gap: 14px; flex-wrap: wrap; }
+html.bi-cards-list .coursecard__title.bi-cn::after { display: inline !important; margin-left: 0.5em !important; }
+html.bi-cards-nodate .coursecard-lastupdated { display: none !important; }
+
+/* Navigation */
+html.bi-sticky-header header:has(#l-header) {
+  position: sticky !important;
+  top: 0;
+  z-index: 1000;
+  background: var(--bi-surface, #fff);
+}
+html.bi-flatten-menus li.bi-flattened { display: none !important; }
+li.bi-flat > a.prom-navigation__item { color: inherit !important; }
+html.bi-hide-grades li:has(> a[href*="PersonAssessment"]) { display: none !important; }
+html.bi-hide-plans li:has(> a[href*="Ilp%2f"]),
+html.bi-hide-plans li:has(> a[href*="Ilp/"]) { display: none !important; }
+html.bi-hide-eportfolio li:has(> a[href*="eportfolio"]) { display: none !important; }
+html.bi-hide-groups li:has(> a[href*="AllProjects"]) { display: none !important; }
+.bi-settings-btn { display: inline-flex; align-items: center; justify-content: center; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* Notifications */
+html.bi-notif-filter li.bi-notif-noise { display: none !important; }
+
+/* Themes: the recolor engine does most of the work, these cover what it
+   can't reach (pseudo-elements, native controls, scrollbars). */
+html.bi-themed, html.bi-themed body { background-color: var(--bi-bg) !important; }
+html.bi-dark { color-scheme: dark; }
+html.bi-themed ::placeholder { color: var(--bi-text3) !important; opacity: 1; }
+html.bi-themed ::selection { background: color-mix(in srgb, var(--bi-accent) 40%, transparent); }
+html.bi-themed .prom-navigation__item--selected::after,
+html.bi-themed .prom-navigation__item--selected::before { background-color: var(--bi-accent) !important; border-color: var(--bi-accent) !important; }
+html.bi-themed a:focus-visible, html.bi-themed button:focus-visible { outline-color: var(--bi-accent) !important; }
+html.bi-dark img[src$=".svg"][class*="icon"]:not([src*="color"]) { filter: brightness(0) invert(0.8); }
