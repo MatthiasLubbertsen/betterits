@@ -4,8 +4,8 @@ A browser extension that makes itslearning less painful: themes, readable subjec
 
 ## Installing (unpacked)
 
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and pick this folder (the one with `manifest.json`).
+1. Download the latest `betterits-vX.Y.Z.zip` from [Releases](https://github.com/MatthiasLubbertsen/betterits/releases) and unzip it.
+2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the unzipped folder.
 3. Open itslearning. The settings open on install, from the toolbar icon, and from the ★ button next to the notification bell.
 
 Managed school laptops often block developer mode. If so, it only works on your own machine until it's on the Chrome Web Store.
@@ -48,6 +48,10 @@ src/options/                  Slick-style settings page
 ```
 
 No build step and no dependencies. Edit, then hit reload on `chrome://extensions`.
+
+## Releasing
+
+Bump `version` in `manifest.json` and merge to `main`. The Release workflow checks the syntax, zips the extension and publishes `vX.Y.Z` as a GitHub release (with generated notes). Pushes that don't change the version don't create a release.
 
 ## Adding a feature
 
@@ -124,6 +128,10 @@ Until then: Synchronisatie → Exporteren / Importeren.
 ## Privacy
 
 Everything stays in `chrome.storage.local`. The extension makes no network requests of its own.
+
+## License
+
+Apache-2.0, see `LICENSE`. Bundled fonts keep their own license (SIL OFL 1.1).
 
 ## Credits
 
